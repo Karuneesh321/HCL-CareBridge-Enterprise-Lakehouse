@@ -1,0 +1,18 @@
+{
+    "batch_id": "31482dc55692411c9c34a0b45fa3cf5b",
+    "dataset": "appointments",
+    "source_file": "data\\source\\appointments.csv",
+    "load_type": "incremental",
+    "start_time": "2026-12-29T05:20:17.147402+00:00",
+    "status": "SUCCESS",
+    "rows_read": 15000,
+    "rows_written": 0,
+    "rows_skipped": 15000,
+    "checksum": "f6d74e9f03a84c7f81f1b96584160e5ade11d781d8d2d10aaab9fe2271d598a3",
+    "old_watermark": "2026-12-22T12:19:23+00:00",
+    "new_watermark": "2026-12-22T12:19:23+00:00",
+    "attempts": 1,
+    "error": null,
+    "bronze_path": "data\\bronze\\source=appointments\\ingest_date=2026-12-29\\batch_id=31482dc55692411c9c34a0b45fa3cf5b\\appointments.csv",
+    "end_time": "2026-12-29T05:20:17.417336+00:00"
+}

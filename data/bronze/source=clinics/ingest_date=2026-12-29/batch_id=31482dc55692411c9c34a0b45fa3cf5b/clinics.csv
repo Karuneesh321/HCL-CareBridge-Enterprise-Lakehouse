@@ -1,0 +1,26 @@
+clinic_id,clinic_name,city,region,active_flag,batch_id,ingestion_time,source_file
+CL001,CareBridge Clinic 1,Bengaluru,South,1,31482dc55692411c9c34a0b45fa3cf5b,2026-12-29T05:20:18.240185+00:00,clinics.csv
+CL002,CareBridge Clinic 2,Bengaluru,South,1,31482dc55692411c9c34a0b45fa3cf5b,2026-12-29T05:20:18.240185+00:00,clinics.csv
+CL003,CareBridge Clinic 3,Chennai,South,1,31482dc55692411c9c34a0b45fa3cf5b,2026-12-29T05:20:18.240185+00:00,clinics.csv
+CL004,CareBridge Clinic 4,Mumbai,West,1,31482dc55692411c9c34a0b45fa3cf5b,2026-12-29T05:20:18.240185+00:00,clinics.csv
+CL005,CareBridge Clinic 5,Mumbai,West,1,31482dc55692411c9c34a0b45fa3cf5b,2026-12-29T05:20:18.240185+00:00,clinics.csv
+CL006,CareBridge Clinic 6,Mumbai,West,1,31482dc55692411c9c34a0b45fa3cf5b,2026-12-29T05:20:18.240185+00:00,clinics.csv
+CL007,CareBridge Clinic 7,Bengaluru,South,1,31482dc55692411c9c34a0b45fa3cf5b,2026-12-29T05:20:18.240185+00:00,clinics.csv
+CL008,CareBridge Clinic 8,Pune,West,1,31482dc55692411c9c34a0b45fa3cf5b,2026-12-29T05:20:18.240185+00:00,clinics.csv
+CL009,CareBridge Clinic 9,Bengaluru,South,1,31482dc55692411c9c34a0b45fa3cf5b,2026-12-29T05:20:18.240185+00:00,clinics.csv
+CL010,CareBridge Clinic 10,Pune,West,1,31482dc55692411c9c34a0b45fa3cf5b,2026-12-29T05:20:18.240185+00:00,clinics.csv
+CL011,CareBridge Clinic 11,Hyderabad,South,1,31482dc55692411c9c34a0b45fa3cf5b,2026-12-29T05:20:18.240185+00:00,clinics.csv
+CL012,CareBridge Clinic 12,Bengaluru,South,1,31482dc55692411c9c34a0b45fa3cf5b,2026-12-29T05:20:18.240185+00:00,clinics.csv
+CL013,CareBridge Clinic 13,Bengaluru,South,1,31482dc55692411c9c34a0b45fa3cf5b,2026-12-29T05:20:18.240185+00:00,clinics.csv
+CL014,CareBridge Clinic 14,Bengaluru,South,1,31482dc55692411c9c34a0b45fa3cf5b,2026-12-29T05:20:18.240185+00:00,clinics.csv
+CL015,CareBridge Clinic 15,Mumbai,West,1,31482dc55692411c9c34a0b45fa3cf5b,2026-12-29T05:20:18.240185+00:00,clinics.csv
+CL016,CareBridge Clinic 16,Mumbai,West,1,31482dc55692411c9c34a0b45fa3cf5b,2026-12-29T05:20:18.240185+00:00,clinics.csv
+CL017,CareBridge Clinic 17,Pune,West,1,31482dc55692411c9c34a0b45fa3cf5b,2026-12-29T05:20:18.240185+00:00,clinics.csv
+CL018,CareBridge Clinic 18,Pune,West,1,31482dc55692411c9c34a0b45fa3cf5b,2026-12-29T05:20:18.240185+00:00,clinics.csv
+CL019,CareBridge Clinic 19,Bengaluru,South,1,31482dc55692411c9c34a0b45fa3cf5b,2026-12-29T05:20:18.240185+00:00,clinics.csv
+CL020,CareBridge Clinic 20,Pune,West,1,31482dc55692411c9c34a0b45fa3cf5b,2026-12-29T05:20:18.240185+00:00,clinics.csv
+CL021,CareBridge Clinic 21,Mumbai,West,1,31482dc55692411c9c34a0b45fa3cf5b,2026-12-29T05:20:18.240185+00:00,clinics.csv
+CL022,CareBridge Clinic 22,Pune,West,1,31482dc55692411c9c34a0b45fa3cf5b,2026-12-29T05:20:18.240185+00:00,clinics.csv
+CL023,CareBridge Clinic 23,Hyderabad,South,1,31482dc55692411c9c34a0b45fa3cf5b,2026-12-29T05:20:18.240185+00:00,clinics.csv
+CL024,CareBridge Clinic 24,Mumbai,West,1,31482dc55692411c9c34a0b45fa3cf5b,2026-12-29T05:20:18.240185+00:00,clinics.csv
+CL025,CareBridge Clinic 25,Hyderabad,South,1,31482dc55692411c9c34a0b45fa3cf5b,2026-12-29T05:20:18.240185+00:00,clinics.csv

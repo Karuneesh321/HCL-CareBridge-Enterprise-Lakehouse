@@ -1,0 +1,5 @@
+batch_id,total_records,accepted_records,rejected_records,duplicate_records,null_keys,invalid_financial_records,quality_score,status
+09cdbf6fb4c74d818f50d0c55e865f9e,44025,44025,0,0,0,0,100.0,PASSED
+31482dc55692411c9c34a0b45fa3cf5b,16025,16025,0,0,0,0,100.0,PASSED
+c36f70214dca47b49a340857a23175fc,0,0,0,0,0,0,,NO_NEW_DATA
+d7c53f76c9924951b99ce85b7b643f4a,35,35,0,0,0,0,100.0,PASSED

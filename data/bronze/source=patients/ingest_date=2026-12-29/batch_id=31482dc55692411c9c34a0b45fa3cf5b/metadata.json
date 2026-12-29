@@ -1,0 +1,18 @@
+{
+    "batch_id": "31482dc55692411c9c34a0b45fa3cf5b",
+    "dataset": "patients",
+    "source_file": "data\\source\\patients.csv",
+    "load_type": "incremental",
+    "start_time": "2026-12-29T05:20:16.991750+00:00",
+    "status": "SUCCESS",
+    "rows_read": 5000,
+    "rows_written": 0,
+    "rows_skipped": 5000,
+    "checksum": "c5555bbb548d85ab526507815717e5e7887d76ff842e5fc585fc913fd9107691",
+    "old_watermark": "2026-12-29T09:08:08+00:00",
+    "new_watermark": "2026-12-29T09:08:08+00:00",
+    "attempts": 1,
+    "error": null,
+    "bronze_path": "data\\bronze\\source=patients\\ingest_date=2026-12-29\\batch_id=31482dc55692411c9c34a0b45fa3cf5b\\patients.csv",
+    "end_time": "2026-12-29T05:20:17.139222+00:00"
+}
