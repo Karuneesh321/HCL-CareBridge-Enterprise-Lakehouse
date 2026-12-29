@@ -1,0 +1,50 @@
+{
+  "patients": {
+    "source_system": [
+      "CLINIC_PORTAL",
+      "HMS",
+      "PARTNER"
+    ]
+  },
+  "appointments": {
+    "appointment_status": [
+      "CANCELLED",
+      "COMPLETED",
+      "NO_SHOW",
+      "SCHEDULED"
+    ],
+    "booking_channel": [
+      "APP",
+      "ONLINE",
+      "PHONE",
+      "WALK_IN"
+    ]
+  },
+  "visits": {
+    "visit_type": [
+      "CONSULTATION",
+      "DIAGNOSTIC",
+      "FOLLOW_UP"
+    ],
+    "visit_status": [
+      "COMPLETED"
+    ]
+  },
+  "billing": {
+    "bill_status": [
+      "ISSUED"
+    ]
+  },
+  "payments": {
+    "payment_status": [
+      "FAILED",
+      "PENDING",
+      "SUCCESS"
+    ]
+  },
+  "clinics": {
+    "active_flag": [
+      "1"
+    ]
+  }
+}

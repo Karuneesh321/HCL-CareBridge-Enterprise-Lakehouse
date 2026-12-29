@@ -1,0 +1,31 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.11.18, pytest-8.4.2, pluggy-1.7.0 -- /Users/nandithagn/HCL-CareBridge-Enterprise-Lakehouse/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/nandithagn/HCL-CareBridge-Enterprise-Lakehouse
+plugins: anyio-4.16.0
+collecting ... collected 22 items
+
+tests/cdc_quality_recovery/test_quality.py::test_valid_baseline PASSED   [  4%]
+tests/cdc_quality_recovery/test_quality.py::test_critical_rules[patients-patient_id--MISSING_REQUIRED:patient_id] PASSED [  9%]
+tests/cdc_quality_recovery/test_quality.py::test_critical_rules[patients-date_of_birth-2030-01-01-INVALID_PATIENT_DATE_ORDER] PASSED [ 13%]
+tests/cdc_quality_recovery/test_quality.py::test_critical_rules[patients-date_of_birth-invalid-INVALID_DATE:date_of_birth] PASSED [ 18%]
+tests/cdc_quality_recovery/test_quality.py::test_critical_rules[appointments-clinic_id-UNKNOWN-INVALID_FOREIGN_KEY:clinic_id] PASSED [ 22%]
+tests/cdc_quality_recovery/test_quality.py::test_critical_rules[appointments-patient_id-UNKNOWN-INVALID_FOREIGN_KEY:patient_id] PASSED [ 27%]
+tests/cdc_quality_recovery/test_quality.py::test_critical_rules[appointments-appointment_status-UNKNOWN-INVALID_CATEGORY:appointment_status] PASSED [ 31%]
+tests/cdc_quality_recovery/test_quality.py::test_critical_rules[visits-visit_datetime-invalid-INVALID_TIMESTAMP:visit_datetime] PASSED [ 36%]
+tests/cdc_quality_recovery/test_quality.py::test_critical_rules[visits-appointment_id-UNKNOWN-INVALID_FOREIGN_KEY:appointment_id] PASSED [ 40%]
+tests/cdc_quality_recovery/test_quality.py::test_critical_rules[billing-gross_amount--100-INVALID_AMOUNT:gross_amount] PASSED [ 45%]
+tests/cdc_quality_recovery/test_quality.py::test_critical_rules[billing-discount_amount-2000-DISCOUNT_EXCEEDS_GROSS] PASSED [ 50%]
+tests/cdc_quality_recovery/test_quality.py::test_critical_rules[billing-net_amount-500-NET_AMOUNT_MISMATCH] PASSED [ 54%]
+tests/cdc_quality_recovery/test_quality.py::test_critical_rules[billing-gross_amount-NaN-INVALID_AMOUNT:gross_amount] PASSED [ 59%]
+tests/cdc_quality_recovery/test_quality.py::test_critical_rules[payments-payment_amount--1-INVALID_AMOUNT:payment_amount] PASSED [ 63%]
+tests/cdc_quality_recovery/test_quality.py::test_critical_rules[payments-bill_id-UNKNOWN-INVALID_FOREIGN_KEY:bill_id] PASSED [ 68%]
+tests/cdc_quality_recovery/test_quality.py::test_critical_rules[clinics-active_flag-7-INVALID_CATEGORY:active_flag] PASSED [ 72%]
+tests/cdc_quality_recovery/test_quality.py::test_duplicate_delivery PASSED [ 77%]
+tests/cdc_quality_recovery/test_quality.py::test_latest_update_wins PASSED [ 81%]
+tests/cdc_quality_recovery/test_quality.py::test_conflicting_duplicates PASSED [ 86%]
+tests/cdc_quality_recovery/test_quality.py::test_schema_drift PASSED     [ 90%]
+tests/cdc_quality_recovery/test_quality.py::test_corrected_rerun PASSED  [ 95%]
+tests/cdc_quality_recovery/test_quality.py::test_count_reconciliation PASSED [100%]
+
+============================== 22 passed in 0.09s ==============================

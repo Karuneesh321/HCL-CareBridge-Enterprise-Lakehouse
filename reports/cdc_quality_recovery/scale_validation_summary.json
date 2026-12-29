@@ -1,0 +1,20 @@
+{
+  "patient_records": 4876,
+  "billing_records": 7749,
+  "patient_history_records": 4877,
+  "cdc_events_applied": 2,
+  "patient_count_preserved": true,
+  "billing_count_preserved": true,
+  "previous_total_revenue": "91979435.75",
+  "corrected_total_revenue": "91979535.75",
+  "revenue_adjustment": "100.00",
+  "corrected_bill": {
+    "bill_id": "BL000001",
+    "previous_net": "16420.75",
+    "corrected_net": "16520.75",
+    "successful_payments": "16420.75",
+    "outstanding_before": "0",
+    "outstanding_after": "100.00"
+  },
+  "result": "PASS"
+}
