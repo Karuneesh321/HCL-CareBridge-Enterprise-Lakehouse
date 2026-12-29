@@ -68,3 +68,23 @@ def test_synthetic_patients(data):
         "Synthetic Patient"
     ).all()
 
+def test_patient_date_chronology():
+    from pathlib import Path
+    import pandas as pd
+
+    root = Path(__file__).resolve().parents[1]
+
+    for path in [
+        root / "data/source/patients.csv",
+        root / "data/incremental/patients.csv"
+    ]:
+        df = pd.read_csv(path)
+
+        dob = pd.to_datetime(df["date_of_birth"])
+        registration = pd.to_datetime(
+            df["registration_date"]
+        )
+
+        assert (dob <= registration).all(), (
+            f"Invalid patient chronology in {path}"
+        )

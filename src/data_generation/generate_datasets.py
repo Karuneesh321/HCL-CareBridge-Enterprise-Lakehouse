@@ -48,8 +48,9 @@ for i in range(1, 5001):
     patients.append({
         "patient_id": f"PT{i:05d}",
         "full_name": f"Synthetic Patient {i}",
-        "date_of_birth": fake.date_of_birth(
-            minimum_age=1, maximum_age=90
+        "date_of_birth": fake.date_between(
+            start_date=(registration - pd.DateOffset(years=90)).date(),
+            end_date=(registration - pd.DateOffset(years=1)).date()
         ),
         "city": random.choice(CITIES),
         "registration_date": registration,
