@@ -114,12 +114,15 @@ def validate_row(dataset, row, policy, accepted_keys):
     return reasons
 
 
-def validate_batch(source, output, policy, batch_id):
+def validate_batch(source, output, policy, batch_id, seed_accepted_keys=None):
     source = Path(source)
     output = Path(output)
     output.mkdir(parents=True, exist_ok=True)
 
-    accepted_keys = {}
+    accepted_keys = {
+        dataset: set(keys)
+        for dataset, keys in (seed_accepted_keys or {}).items()
+    }
     scorecards = []
     quarantine = []
 
@@ -198,7 +201,7 @@ def validate_batch(source, output, policy, batch_id):
                 for row in rows[:-1]:
                     reject(row, ["DUPLICATE_KEY"], "WARNING")
 
-        accepted_keys[dataset] = {
+        accepted_keys[dataset] = accepted_keys.get(dataset, set()) | {
             row[pk] for row in accepted
         }
 
