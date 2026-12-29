@@ -1,3 +1,5 @@
+CREATE DATABASE IF NOT EXISTS carebridge;
+
 USE carebridge;
 
 CREATE TABLE IF NOT EXISTS clinics (
