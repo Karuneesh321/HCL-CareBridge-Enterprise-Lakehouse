@@ -198,3 +198,22 @@ Execution reports are stored in reports/cdc_quality_recovery/.
 - Connect the combined gate to Gold publication.
 - Verify ingestion watermark recovery and complete pipeline
   reconciliation with the other team members.
+
+## Corrected full baseline verification
+
+Following the source-data correction on the ingestion feature branch
+(commit d3f26cf), the complete baseline was independently revalidated.
+
+- Total records: 44,025
+- Accepted records: 44,025
+- Rejected records: 0
+- Data quality acceptance rate: 100%
+- Quality gate: PASS
+- Final regression tests: 38/38 passed in 25.83 seconds
+
+The original patient chronology defect and its downstream cascading
+rejections were resolved through team coordination.
+
+The record-level validation gate now permits the corrected baseline.
+Actual end-to-end Gold publication remains subject to team integration
+and final reconciliation.
