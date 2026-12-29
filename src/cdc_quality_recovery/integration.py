@@ -41,11 +41,13 @@ def evaluate_combined_gate(
             if cdc_manifest.get("batch_id") != batch_id:
                 reasons.append("CDC_BATCH_ID_MISMATCH")
 
-            if (
-                cdc_manifest.get("status") != "SUCCESS"
-                or cdc_manifest.get("gold_allowed") is not True
-            ):
+            if cdc_manifest.get("status") != "SUCCESS":
                 reasons.append("CDC_BATCH_FAILED")
+            elif cdc_manifest.get("gold_allowed") is not True:
+                if cdc_manifest.get("quality_gate") == "BLOCK":
+                    reasons.append("CRITICAL_DATA_QUALITY_FAILURE")
+                else:
+                    reasons.append("CDC_BATCH_FAILED")
 
     elif load_type != "FULL":
         reasons.append("UNKNOWN_LOAD_TYPE")
