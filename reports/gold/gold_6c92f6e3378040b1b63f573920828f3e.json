@@ -1,0 +1,102 @@
+{
+  "batch_id": "6c92f6e3378040b1b63f573920828f3e",
+  "status": "SUCCESS",
+  "publish_allowed": true,
+  "finished_at": "2026-12-29T11:08:16.923495+00:00",
+  "silver_reconciliation_path": "reports/reconciliation/silver_reconciliation_6c92f6e3378040b1b63f573920828f3e.json",
+  "gold_reconciliation_path": "reports/reconciliation/gold_reconciliation_6c92f6e3378040b1b63f573920828f3e.json",
+  "publication_gate_path": "reports/reconciliation/publication_gate_6c92f6e3378040b1b63f573920828f3e.json",
+  "tables": [
+    {
+      "table": "clinics",
+      "category": "core",
+      "row_count": 25,
+      "delta_path": "data/gold/delta/clinics",
+      "status": "SUCCESS"
+    },
+    {
+      "table": "patients",
+      "category": "core",
+      "row_count": 5000,
+      "delta_path": "data/gold/delta/patients",
+      "status": "SUCCESS"
+    },
+    {
+      "table": "appointments",
+      "category": "core",
+      "row_count": 15000,
+      "delta_path": "data/gold/delta/appointments",
+      "status": "SUCCESS"
+    },
+    {
+      "table": "visits",
+      "category": "core",
+      "row_count": 10000,
+      "delta_path": "data/gold/delta/visits",
+      "status": "SUCCESS"
+    },
+    {
+      "table": "billing",
+      "category": "core",
+      "row_count": 8000,
+      "delta_path": "data/gold/delta/billing",
+      "status": "SUCCESS"
+    },
+    {
+      "table": "payments",
+      "category": "core",
+      "row_count": 6000,
+      "delta_path": "data/gold/delta/payments",
+      "status": "SUCCESS"
+    },
+    {
+      "table": "clinic_performance",
+      "category": "analytics",
+      "row_count": 25,
+      "delta_path": "data/gold/delta/clinic_performance",
+      "status": "SUCCESS"
+    },
+    {
+      "table": "appointment_summary",
+      "category": "analytics",
+      "row_count": 16,
+      "delta_path": "data/gold/delta/appointment_summary",
+      "status": "SUCCESS"
+    },
+    {
+      "table": "visit_summary",
+      "category": "analytics",
+      "row_count": 3,
+      "delta_path": "data/gold/delta/visit_summary",
+      "status": "SUCCESS"
+    },
+    {
+      "table": "monthly_revenue",
+      "category": "analytics",
+      "row_count": 13,
+      "delta_path": "data/gold/delta/monthly_revenue",
+      "status": "SUCCESS"
+    },
+    {
+      "table": "payment_collection_summary",
+      "category": "analytics",
+      "row_count": 8000,
+      "delta_path": "data/gold/delta/payment_collection_summary",
+      "status": "SUCCESS"
+    },
+    {
+      "table": "clinic_revenue",
+      "category": "analytics",
+      "row_count": 25,
+      "delta_path": "data/gold/delta/clinic_revenue",
+      "status": "SUCCESS"
+    },
+    {
+      "table": "payment_status_summary",
+      "category": "analytics",
+      "row_count": 3,
+      "delta_path": "data/gold/delta/payment_status_summary",
+      "status": "SUCCESS"
+    }
+  ]
+}
