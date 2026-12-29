@@ -1,0 +1,67 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.11.18, pytest-8.4.2, pluggy-1.7.0 -- /Users/nandithagn/HCL-CareBridge-Enterprise-Lakehouse/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/nandithagn/HCL-CareBridge-Enterprise-Lakehouse
+plugins: anyio-4.16.0
+collecting ... collected 2 items
+
+tests/cdc_quality_recovery/test_cdc.py::test_timestamp_normalization PASSED
+tests/cdc_quality_recovery/test_cdc.py::test_cdc_end_to_end :: loading settings :: url = jar:file:/Users/nandithagn/HCL-CareBridge-Enterprise-Lakehouse/venv/lib/python3.11/site-packages/pyspark/jars/ivy-2.5.1.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /Users/nandithagn/.ivy2/cache
+The jars for the packages stored in: /Users/nandithagn/.ivy2/jars
+io.delta#delta-spark_2.12 added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-7e8c7948-ca8d-4a83-9881-7814deebd154;1.0
+	confs: [default]
+	found io.delta#delta-spark_2.12;3.3.2 in central
+	found io.delta#delta-storage;3.3.2 in central
+	found org.antlr#antlr4-runtime;4.9.3 in central
+:: resolution report :: resolve 105ms :: artifacts dl 5ms
+	:: modules in use:
+	io.delta#delta-spark_2.12;3.3.2 from central in [default]
+	io.delta#delta-storage;3.3.2 from central in [default]
+	org.antlr#antlr4-runtime;4.9.3 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   3   |   0   |   0   |   0   ||   3   |   0   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-7e8c7948-ca8d-4a83-9881-7814deebd154
+	confs: [default]
+	0 artifacts copied, 3 already retrieved (0kB/5ms)
+26/12/29 12:21:51 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+[Stage 10:>                                                         (0 + 1) / 1]                                                                                [PASS] Baseline Delta snapshots
+[Stage 33:>                                                         (0 + 2) / 2]                                                                                patients UPDATE APPLIED 
+patients UPDATE STALE OLDER_SOURCE_SEQUENCE
+patients UPDATE DUPLICATE EVENT_ALREADY_APPLIED
+patients INSERT APPLIED 
+patients DELETE APPLIED 
+billing UPDATE APPLIED 
+billing UPDATE DUPLICATE EVENT_ALREADY_APPLIED
+[PASS] CDC INSERT, UPDATE and DELETE
+[PASS] Duplicate event protection
+[PASS] Out-of-order event protection
+[PASS] SCD Type 2 current-version uniqueness
+[PASS] Soft-delete tombstone handling
+[PASS] Historical patient lookup
+[PASS] Billing correction without double-counting
+Revenue before: 900
+Revenue after: 1100
+Revenue adjustment: 200
+[PASS] Full CDC batch replay is idempotent
+
+PATIENT HISTORICAL VERSIONS
++----------+---------+---------------+--------------------------+--------------------------+------------+----------+
+|patient_id|city     |source_sequence|effective_from            |effective_to              |current_flag|is_deleted|
++----------+---------+---------------+--------------------------+--------------------------+------------+----------+
+|P1        |Bengaluru|0              |2026-01-01 10:00:00.000000|2026-02-01 10:00:00.000000|false       |false     |
+|P1        |Pune     |2              |2026-02-01 10:00:00.000000|NULL                      |true        |false     |
+|P2        |Bengaluru|1              |2026-03-01 10:00:00.000000|2026-04-01 10:00:00.000000|false       |false     |
+|P2        |Bengaluru|2              |2026-04-01 10:00:00.000000|NULL                      |true        |true      |
++----------+---------+---------------+--------------------------+--------------------------+------------+----------+
+
+PASSED
+
+============================== 2 passed in 24.51s ==============================

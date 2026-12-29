@@ -1,0 +1,58 @@
+
+{
+    "source_root": "data/source",
+    "bronze_root": "data/bronze",
+    "metadata_root": "reports/ingestion",
+    "max_retries": 3,
+    "retry_delay_seconds": 2,
+    "datasets": [
+        {
+            "name": "patients",
+            "path": "patients.csv",
+            "format": "csv",
+            "primary_key": "patient_id",
+            "load_type": "incremental",
+            "watermark_column": "updated_at"
+        },
+        {
+            "name": "appointments",
+            "path": "appointments.csv",
+            "format": "csv",
+            "primary_key": "appointment_id",
+            "load_type": "incremental",
+            "watermark_column": "updated_at"
+        },
+        {
+            "name": "visits",
+            "path": "visits.csv",
+            "format": "csv",
+            "primary_key": "visit_id",
+            "load_type": "full",
+            "watermark_column": null
+        },
+        {
+            "name": "billing",
+            "path": "billing.csv",
+            "format": "csv",
+            "primary_key": "bill_id",
+            "load_type": "incremental",
+            "watermark_column": "updated_at"
+        },
+        {
+            "name": "payments",
+            "path": "payments.csv",
+            "format": "csv",
+            "primary_key": "payment_id",
+            "load_type": "full",
+            "watermark_column": null
+        },
+        {
+            "name": "clinics",
+            "path": "clinics.csv",
+            "format": "csv",
+            "primary_key": "clinic_id",
+            "load_type": "full",
+            "watermark_column": null
+        }
+    ]
+}
