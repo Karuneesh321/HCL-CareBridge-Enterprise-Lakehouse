@@ -1,0 +1,84 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.11.18, pytest-8.4.2, pluggy-1.7.0 -- /Users/nandithagn/HCL-CareBridge-Enterprise-Lakehouse/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/nandithagn/HCL-CareBridge-Enterprise-Lakehouse
+plugins: anyio-4.16.0
+collecting ... collected 5 items
+
+tests/cdc_quality_recovery/test_recovery.py::test_publication_gate[True-True-True-True] PASSED
+tests/cdc_quality_recovery/test_recovery.py::test_publication_gate[False-True-True-False] PASSED
+tests/cdc_quality_recovery/test_recovery.py::test_publication_gate[True-False-True-False] PASSED
+tests/cdc_quality_recovery/test_recovery.py::test_publication_gate[True-True-False-False] PASSED
+tests/cdc_quality_recovery/test_recovery.py::test_partial_failure_recovery :: loading settings :: url = jar:file:/Users/nandithagn/HCL-CareBridge-Enterprise-Lakehouse/venv/lib/python3.11/site-packages/pyspark/jars/ivy-2.5.1.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /Users/nandithagn/.ivy2/cache
+The jars for the packages stored in: /Users/nandithagn/.ivy2/jars
+io.delta#delta-spark_2.12 added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-68c6a760-eb04-4ed2-8021-4d52b2e83466;1.0
+	confs: [default]
+	found io.delta#delta-spark_2.12;3.3.2 in central
+	found io.delta#delta-storage;3.3.2 in central
+	found org.antlr#antlr4-runtime;4.9.3 in central
+:: resolution report :: resolve 105ms :: artifacts dl 5ms
+	:: modules in use:
+	io.delta#delta-spark_2.12;3.3.2 from central in [default]
+	io.delta#delta-storage;3.3.2 from central in [default]
+	org.antlr#antlr4-runtime;4.9.3 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   3   |   0   |   0   |   0   ||   3   |   0   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-68c6a760-eb04-4ed2-8021-4d52b2e83466
+	confs: [default]
+	0 artifacts copied, 3 already retrieved (0kB/3ms)
+26/12/29 12:29:24 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+[Stage 10:>                                                         (0 + 1) / 1]                                                                                [Stage 19:>                                                         (0 + 2) / 2]                                                                                [PASS] Partial failure injected
+[PASS] Gold publication blocked
+[PASS] Failed batch safely recovered
+[PASS] No duplicate historical versions
+[PASS] Completed batch replay handled safely
+[PASS] Batch content integrity verified
+[PASS] Sensitive fields excluded from analytics
+[PASS] Recovery manifest persisted
+
+FINAL RECOVERY MANIFEST
+{
+  "batch_id": "RECOVERY_001",
+  "fingerprint": "468417c35ece2694f386dd4804a51018e38c9fc8710cd65bb2c760ca9537bf45",
+  "attempt": 2,
+  "status": "SUCCESS",
+  "started_at": "2026-12-29T06:59:35.996596+00:00",
+  "finished_at": "2026-12-29T06:59:37.793670+00:00",
+  "total_events": 2,
+  "processed": 2,
+  "applied": 1,
+  "duplicates": 1,
+  "late_arriving": 0,
+  "rejected": 0,
+  "gold_allowed": true,
+  "results": [
+    {
+      "entity": "patients",
+      "business_key": "P1",
+      "source_sequence": 1,
+      "operation": "UPDATE",
+      "status": "DUPLICATE",
+      "reason": "EVENT_ALREADY_APPLIED"
+    },
+    {
+      "entity": "patients",
+      "business_key": "P1",
+      "source_sequence": 2,
+      "operation": "UPDATE",
+      "status": "APPLIED",
+      "reason": ""
+    }
+  ],
+  "error": null
+}
+PASSED
+
+============================== 5 passed in 16.18s ==============================

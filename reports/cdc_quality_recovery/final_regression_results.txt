@@ -1,0 +1,285 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.11.18, pytest-8.4.2, pluggy-1.7.0 -- /Users/nandithagn/HCL-CareBridge-Enterprise-Lakehouse/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/nandithagn/HCL-CareBridge-Enterprise-Lakehouse
+plugins: anyio-4.16.0
+collecting ... collected 38 items
+
+tests/cdc_quality_recovery/test_cdc.py::test_timestamp_normalization PASSED
+tests/cdc_quality_recovery/test_cdc.py::test_cdc_end_to_end :: loading settings :: url = jar:file:/Users/nandithagn/HCL-CareBridge-Enterprise-Lakehouse/venv/lib/python3.11/site-packages/pyspark/jars/ivy-2.5.1.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /Users/nandithagn/.ivy2/cache
+The jars for the packages stored in: /Users/nandithagn/.ivy2/jars
+io.delta#delta-spark_2.12 added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-f12316d3-655b-4213-9bb1-531a1d41d8fa;1.0
+	confs: [default]
+	found io.delta#delta-spark_2.12;3.3.2 in central
+	found io.delta#delta-storage;3.3.2 in central
+	found org.antlr#antlr4-runtime;4.9.3 in central
+:: resolution report :: resolve 98ms :: artifacts dl 5ms
+	:: modules in use:
+	io.delta#delta-spark_2.12;3.3.2 from central in [default]
+	io.delta#delta-storage;3.3.2 from central in [default]
+	org.antlr#antlr4-runtime;4.9.3 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   3   |   0   |   0   |   0   ||   3   |   0   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-f12316d3-655b-4213-9bb1-531a1d41d8fa
+	confs: [default]
+	0 artifacts copied, 3 already retrieved (0kB/3ms)
+26/12/29 12:37:56 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+[Stage 10:>                                                         (0 + 1) / 1]                                                                                [PASS] Baseline Delta snapshots
+patients UPDATE APPLIED 
+patients UPDATE STALE OLDER_SOURCE_SEQUENCE
+patients UPDATE DUPLICATE EVENT_ALREADY_APPLIED
+patients INSERT APPLIED 
+patients DELETE APPLIED 
+billing UPDATE APPLIED 
+billing UPDATE DUPLICATE EVENT_ALREADY_APPLIED
+[PASS] CDC INSERT, UPDATE and DELETE
+[PASS] Duplicate event protection
+[PASS] Out-of-order event protection
+[PASS] SCD Type 2 current-version uniqueness
+[PASS] Soft-delete tombstone handling
+[PASS] Historical patient lookup
+[PASS] Billing correction without double-counting
+Revenue before: 900
+Revenue after: 1100
+Revenue adjustment: 200
+[PASS] Full CDC batch replay is idempotent
+
+PATIENT HISTORICAL VERSIONS
++----------+---------+---------------+--------------------------+--------------------------+------------+----------+
+|patient_id|city     |source_sequence|effective_from            |effective_to              |current_flag|is_deleted|
++----------+---------+---------------+--------------------------+--------------------------+------------+----------+
+|P1        |Bengaluru|0              |2026-01-01 10:00:00.000000|2026-02-01 10:00:00.000000|false       |false     |
+|P1        |Pune     |2              |2026-02-01 10:00:00.000000|NULL                      |true        |false     |
+|P2        |Bengaluru|1              |2026-03-01 10:00:00.000000|2026-04-01 10:00:00.000000|false       |false     |
+|P2        |Bengaluru|2              |2026-04-01 10:00:00.000000|NULL                      |true        |true      |
++----------+---------+---------------+--------------------------+--------------------------+------------+----------+
+
+PASSED
+tests/cdc_quality_recovery/test_integration.py::test_all_checks_pass PASSED
+tests/cdc_quality_recovery/test_integration.py::test_ingestion_failure PASSED
+tests/cdc_quality_recovery/test_integration.py::test_critical_quality_failure PASSED
+tests/cdc_quality_recovery/test_integration.py::test_cdc_failure PASSED
+tests/cdc_quality_recovery/test_integration.py::test_reconciliation_failure PASSED
+tests/cdc_quality_recovery/test_integration.py::test_pending_checks_block_publication PASSED
+tests/cdc_quality_recovery/test_integration.py::test_batch_id_mismatch PASSED
+tests/cdc_quality_recovery/test_integration.py::test_missing_cdc_manifest PASSED
+tests/cdc_quality_recovery/test_integration.py::test_full_load_without_cdc PASSED
+tests/cdc_quality_recovery/test_quality.py::test_valid_baseline patients: total=1 accepted=1 rejected=0 gate=PASS
+clinics: total=1 accepted=1 rejected=0 gate=PASS
+appointments: total=1 accepted=1 rejected=0 gate=PASS
+visits: total=1 accepted=1 rejected=0 gate=PASS
+billing: total=1 accepted=1 rejected=0 gate=PASS
+payments: total=1 accepted=1 rejected=0 gate=PASS
+PASSED
+tests/cdc_quality_recovery/test_quality.py::test_critical_rules[patients-patient_id--MISSING_REQUIRED:patient_id] patients: total=1 accepted=0 rejected=1 gate=BLOCK
+clinics: total=1 accepted=1 rejected=0 gate=PASS
+appointments: total=1 accepted=0 rejected=1 gate=BLOCK
+visits: total=1 accepted=0 rejected=1 gate=BLOCK
+billing: total=1 accepted=0 rejected=1 gate=BLOCK
+payments: total=1 accepted=0 rejected=1 gate=BLOCK
+PASSED
+tests/cdc_quality_recovery/test_quality.py::test_critical_rules[patients-date_of_birth-2030-01-01-INVALID_PATIENT_DATE_ORDER] patients: total=1 accepted=0 rejected=1 gate=BLOCK
+clinics: total=1 accepted=1 rejected=0 gate=PASS
+appointments: total=1 accepted=0 rejected=1 gate=BLOCK
+visits: total=1 accepted=0 rejected=1 gate=BLOCK
+billing: total=1 accepted=0 rejected=1 gate=BLOCK
+payments: total=1 accepted=0 rejected=1 gate=BLOCK
+PASSED
+tests/cdc_quality_recovery/test_quality.py::test_critical_rules[patients-date_of_birth-invalid-INVALID_DATE:date_of_birth] patients: total=1 accepted=0 rejected=1 gate=BLOCK
+clinics: total=1 accepted=1 rejected=0 gate=PASS
+appointments: total=1 accepted=0 rejected=1 gate=BLOCK
+visits: total=1 accepted=0 rejected=1 gate=BLOCK
+billing: total=1 accepted=0 rejected=1 gate=BLOCK
+payments: total=1 accepted=0 rejected=1 gate=BLOCK
+PASSED
+tests/cdc_quality_recovery/test_quality.py::test_critical_rules[appointments-clinic_id-UNKNOWN-INVALID_FOREIGN_KEY:clinic_id] patients: total=1 accepted=1 rejected=0 gate=PASS
+clinics: total=1 accepted=1 rejected=0 gate=PASS
+appointments: total=1 accepted=0 rejected=1 gate=BLOCK
+visits: total=1 accepted=0 rejected=1 gate=BLOCK
+billing: total=1 accepted=0 rejected=1 gate=BLOCK
+payments: total=1 accepted=0 rejected=1 gate=BLOCK
+PASSED
+tests/cdc_quality_recovery/test_quality.py::test_critical_rules[appointments-patient_id-UNKNOWN-INVALID_FOREIGN_KEY:patient_id] patients: total=1 accepted=1 rejected=0 gate=PASS
+clinics: total=1 accepted=1 rejected=0 gate=PASS
+appointments: total=1 accepted=0 rejected=1 gate=BLOCK
+visits: total=1 accepted=0 rejected=1 gate=BLOCK
+billing: total=1 accepted=0 rejected=1 gate=BLOCK
+payments: total=1 accepted=0 rejected=1 gate=BLOCK
+PASSED
+tests/cdc_quality_recovery/test_quality.py::test_critical_rules[appointments-appointment_status-UNKNOWN-INVALID_CATEGORY:appointment_status] patients: total=1 accepted=1 rejected=0 gate=PASS
+clinics: total=1 accepted=1 rejected=0 gate=PASS
+appointments: total=1 accepted=0 rejected=1 gate=BLOCK
+visits: total=1 accepted=0 rejected=1 gate=BLOCK
+billing: total=1 accepted=0 rejected=1 gate=BLOCK
+payments: total=1 accepted=0 rejected=1 gate=BLOCK
+PASSED
+tests/cdc_quality_recovery/test_quality.py::test_critical_rules[visits-visit_datetime-invalid-INVALID_TIMESTAMP:visit_datetime] patients: total=1 accepted=1 rejected=0 gate=PASS
+clinics: total=1 accepted=1 rejected=0 gate=PASS
+appointments: total=1 accepted=1 rejected=0 gate=PASS
+visits: total=1 accepted=0 rejected=1 gate=BLOCK
+billing: total=1 accepted=0 rejected=1 gate=BLOCK
+payments: total=1 accepted=0 rejected=1 gate=BLOCK
+PASSED
+tests/cdc_quality_recovery/test_quality.py::test_critical_rules[visits-appointment_id-UNKNOWN-INVALID_FOREIGN_KEY:appointment_id] patients: total=1 accepted=1 rejected=0 gate=PASS
+clinics: total=1 accepted=1 rejected=0 gate=PASS
+appointments: total=1 accepted=1 rejected=0 gate=PASS
+visits: total=1 accepted=0 rejected=1 gate=BLOCK
+billing: total=1 accepted=0 rejected=1 gate=BLOCK
+payments: total=1 accepted=0 rejected=1 gate=BLOCK
+PASSED
+tests/cdc_quality_recovery/test_quality.py::test_critical_rules[billing-gross_amount--100-INVALID_AMOUNT:gross_amount] patients: total=1 accepted=1 rejected=0 gate=PASS
+clinics: total=1 accepted=1 rejected=0 gate=PASS
+appointments: total=1 accepted=1 rejected=0 gate=PASS
+visits: total=1 accepted=1 rejected=0 gate=PASS
+billing: total=1 accepted=0 rejected=1 gate=BLOCK
+payments: total=1 accepted=0 rejected=1 gate=BLOCK
+PASSED
+tests/cdc_quality_recovery/test_quality.py::test_critical_rules[billing-discount_amount-2000-DISCOUNT_EXCEEDS_GROSS] patients: total=1 accepted=1 rejected=0 gate=PASS
+clinics: total=1 accepted=1 rejected=0 gate=PASS
+appointments: total=1 accepted=1 rejected=0 gate=PASS
+visits: total=1 accepted=1 rejected=0 gate=PASS
+billing: total=1 accepted=0 rejected=1 gate=BLOCK
+payments: total=1 accepted=0 rejected=1 gate=BLOCK
+PASSED
+tests/cdc_quality_recovery/test_quality.py::test_critical_rules[billing-net_amount-500-NET_AMOUNT_MISMATCH] patients: total=1 accepted=1 rejected=0 gate=PASS
+clinics: total=1 accepted=1 rejected=0 gate=PASS
+appointments: total=1 accepted=1 rejected=0 gate=PASS
+visits: total=1 accepted=1 rejected=0 gate=PASS
+billing: total=1 accepted=0 rejected=1 gate=BLOCK
+payments: total=1 accepted=0 rejected=1 gate=BLOCK
+PASSED
+tests/cdc_quality_recovery/test_quality.py::test_critical_rules[billing-gross_amount-NaN-INVALID_AMOUNT:gross_amount] patients: total=1 accepted=1 rejected=0 gate=PASS
+clinics: total=1 accepted=1 rejected=0 gate=PASS
+appointments: total=1 accepted=1 rejected=0 gate=PASS
+visits: total=1 accepted=1 rejected=0 gate=PASS
+billing: total=1 accepted=0 rejected=1 gate=BLOCK
+payments: total=1 accepted=0 rejected=1 gate=BLOCK
+PASSED
+tests/cdc_quality_recovery/test_quality.py::test_critical_rules[payments-payment_amount--1-INVALID_AMOUNT:payment_amount] patients: total=1 accepted=1 rejected=0 gate=PASS
+clinics: total=1 accepted=1 rejected=0 gate=PASS
+appointments: total=1 accepted=1 rejected=0 gate=PASS
+visits: total=1 accepted=1 rejected=0 gate=PASS
+billing: total=1 accepted=1 rejected=0 gate=PASS
+payments: total=1 accepted=0 rejected=1 gate=BLOCK
+PASSED
+tests/cdc_quality_recovery/test_quality.py::test_critical_rules[payments-bill_id-UNKNOWN-INVALID_FOREIGN_KEY:bill_id] patients: total=1 accepted=1 rejected=0 gate=PASS
+clinics: total=1 accepted=1 rejected=0 gate=PASS
+appointments: total=1 accepted=1 rejected=0 gate=PASS
+visits: total=1 accepted=1 rejected=0 gate=PASS
+billing: total=1 accepted=1 rejected=0 gate=PASS
+payments: total=1 accepted=0 rejected=1 gate=BLOCK
+PASSED
+tests/cdc_quality_recovery/test_quality.py::test_critical_rules[clinics-active_flag-7-INVALID_CATEGORY:active_flag] patients: total=1 accepted=1 rejected=0 gate=PASS
+clinics: total=1 accepted=0 rejected=1 gate=BLOCK
+appointments: total=1 accepted=0 rejected=1 gate=BLOCK
+visits: total=1 accepted=0 rejected=1 gate=BLOCK
+billing: total=1 accepted=0 rejected=1 gate=BLOCK
+payments: total=1 accepted=0 rejected=1 gate=BLOCK
+PASSED
+tests/cdc_quality_recovery/test_quality.py::test_duplicate_delivery patients: total=2 accepted=1 rejected=1 gate=PASS
+clinics: total=1 accepted=1 rejected=0 gate=PASS
+appointments: total=1 accepted=1 rejected=0 gate=PASS
+visits: total=1 accepted=1 rejected=0 gate=PASS
+billing: total=1 accepted=1 rejected=0 gate=PASS
+payments: total=1 accepted=1 rejected=0 gate=PASS
+PASSED
+tests/cdc_quality_recovery/test_quality.py::test_latest_update_wins patients: total=2 accepted=1 rejected=1 gate=PASS
+clinics: total=1 accepted=1 rejected=0 gate=PASS
+appointments: total=1 accepted=1 rejected=0 gate=PASS
+visits: total=1 accepted=1 rejected=0 gate=PASS
+billing: total=1 accepted=1 rejected=0 gate=PASS
+payments: total=1 accepted=1 rejected=0 gate=PASS
+PASSED
+tests/cdc_quality_recovery/test_quality.py::test_conflicting_duplicates patients: total=2 accepted=0 rejected=2 gate=BLOCK
+clinics: total=1 accepted=1 rejected=0 gate=PASS
+appointments: total=1 accepted=0 rejected=1 gate=BLOCK
+visits: total=1 accepted=0 rejected=1 gate=BLOCK
+billing: total=1 accepted=0 rejected=1 gate=BLOCK
+payments: total=1 accepted=0 rejected=1 gate=BLOCK
+PASSED
+tests/cdc_quality_recovery/test_quality.py::test_schema_drift patients: total=1 accepted=0 rejected=1 gate=BLOCK
+clinics: total=1 accepted=1 rejected=0 gate=PASS
+appointments: total=1 accepted=0 rejected=1 gate=BLOCK
+visits: total=1 accepted=0 rejected=1 gate=BLOCK
+billing: total=1 accepted=0 rejected=1 gate=BLOCK
+payments: total=1 accepted=0 rejected=1 gate=BLOCK
+PASSED
+tests/cdc_quality_recovery/test_quality.py::test_corrected_rerun patients: total=1 accepted=1 rejected=0 gate=PASS
+clinics: total=1 accepted=1 rejected=0 gate=PASS
+appointments: total=1 accepted=1 rejected=0 gate=PASS
+visits: total=1 accepted=1 rejected=0 gate=PASS
+billing: total=1 accepted=0 rejected=1 gate=BLOCK
+payments: total=1 accepted=0 rejected=1 gate=BLOCK
+patients: total=1 accepted=1 rejected=0 gate=PASS
+clinics: total=1 accepted=1 rejected=0 gate=PASS
+appointments: total=1 accepted=1 rejected=0 gate=PASS
+visits: total=1 accepted=1 rejected=0 gate=PASS
+billing: total=1 accepted=1 rejected=0 gate=PASS
+payments: total=1 accepted=1 rejected=0 gate=PASS
+PASSED
+tests/cdc_quality_recovery/test_quality.py::test_count_reconciliation patients: total=2 accepted=1 rejected=1 gate=PASS
+clinics: total=1 accepted=1 rejected=0 gate=PASS
+appointments: total=1 accepted=1 rejected=0 gate=PASS
+visits: total=1 accepted=1 rejected=0 gate=PASS
+billing: total=1 accepted=1 rejected=0 gate=PASS
+payments: total=1 accepted=1 rejected=0 gate=PASS
+PASSED
+tests/cdc_quality_recovery/test_recovery.py::test_publication_gate[True-True-True-True] PASSED
+tests/cdc_quality_recovery/test_recovery.py::test_publication_gate[False-True-True-False] PASSED
+tests/cdc_quality_recovery/test_recovery.py::test_publication_gate[True-False-True-False] PASSED
+tests/cdc_quality_recovery/test_recovery.py::test_publication_gate[True-True-False-False] PASSED
+tests/cdc_quality_recovery/test_recovery.py::test_partial_failure_recovery [Stage 19:>                                                         (0 + 2) / 2]                                                                                [PASS] Partial failure injected
+[PASS] Gold publication blocked
+[PASS] Failed batch safely recovered
+[PASS] No duplicate historical versions
+[PASS] Completed batch replay handled safely
+[PASS] Batch content integrity verified
+[PASS] Sensitive fields excluded from analytics
+[PASS] Recovery manifest persisted
+
+FINAL RECOVERY MANIFEST
+{
+  "batch_id": "RECOVERY_001",
+  "fingerprint": "468417c35ece2694f386dd4804a51018e38c9fc8710cd65bb2c760ca9537bf45",
+  "attempt": 2,
+  "status": "SUCCESS",
+  "started_at": "2026-12-29T07:08:19.918159+00:00",
+  "finished_at": "2026-12-29T07:08:21.020793+00:00",
+  "total_events": 2,
+  "processed": 2,
+  "applied": 1,
+  "duplicates": 1,
+  "late_arriving": 0,
+  "rejected": 0,
+  "gold_allowed": true,
+  "results": [
+    {
+      "entity": "patients",
+      "business_key": "P1",
+      "source_sequence": 1,
+      "operation": "UPDATE",
+      "status": "DUPLICATE",
+      "reason": "EVENT_ALREADY_APPLIED"
+    },
+    {
+      "entity": "patients",
+      "business_key": "P1",
+      "source_sequence": 2,
+      "operation": "UPDATE",
+      "status": "APPLIED",
+      "reason": ""
+    }
+  ],
+  "error": null
+}
+PASSED
+
+============================= 38 passed in 25.83s ==============================

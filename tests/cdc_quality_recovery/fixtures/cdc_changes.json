@@ -1,0 +1,72 @@
+[
+  {
+    "entity": "patients",
+    "business_key": "P1",
+    "operation": "UPDATE",
+    "source_sequence": 2,
+    "event_timestamp": "2026-02-01T10:00:00",
+    "payload": {"city": "Pune"}
+  },
+  {
+    "entity": "patients",
+    "business_key": "P1",
+    "operation": "UPDATE",
+    "source_sequence": 1,
+    "event_timestamp": "2026-01-15T10:00:00",
+    "payload": {"city": "Mumbai"}
+  },
+  {
+    "entity": "patients",
+    "business_key": "P1",
+    "operation": "UPDATE",
+    "source_sequence": 2,
+    "event_timestamp": "2026-02-01T10:00:00",
+    "payload": {"city": "Pune"}
+  },
+  {
+    "entity": "patients",
+    "business_key": "P2",
+    "operation": "INSERT",
+    "source_sequence": 1,
+    "event_timestamp": "2026-03-01T10:00:00",
+    "payload": {
+      "full_name": "Synthetic Patient 2",
+      "date_of_birth": "1995-01-01",
+      "city": "Bengaluru",
+      "registration_date": "2026-03-01",
+      "source_system": "HMS"
+    }
+  },
+  {
+    "entity": "patients",
+    "business_key": "P2",
+    "operation": "DELETE",
+    "source_sequence": 2,
+    "event_timestamp": "2026-04-01T10:00:00",
+    "payload": {}
+  },
+  {
+    "entity": "billing",
+    "business_key": "B1",
+    "operation": "UPDATE",
+    "source_sequence": 1,
+    "event_timestamp": "2026-02-01T12:00:00",
+    "payload": {
+      "gross_amount": 1200,
+      "discount_amount": 100,
+      "net_amount": 1100
+    }
+  },
+  {
+    "entity": "billing",
+    "business_key": "B1",
+    "operation": "UPDATE",
+    "source_sequence": 1,
+    "event_timestamp": "2026-02-01T12:00:00",
+    "payload": {
+      "gross_amount": 1200,
+      "discount_amount": 100,
+      "net_amount": 1100
+    }
+  }
+]
