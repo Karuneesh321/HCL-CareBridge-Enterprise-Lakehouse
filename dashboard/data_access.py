@@ -65,6 +65,7 @@ def compute_executive_kpis(views):
         sum((Decimal(str(v)) for v in collection_df["outstanding_amount"]), Decimal("0.00"))
         if not collection_df.empty else Decimal("0.00")
     )
+    billed = sum((Decimal(str(v)) for v in collection_df["net_amount"]), Decimal("0.00")) if not collection_df.empty and "net_amount" in collection_df else net_revenue
 
     return {
         "total_patients": total_patients,
@@ -74,4 +75,6 @@ def compute_executive_kpis(views):
         "net_revenue": net_revenue,
         "amount_paid": amount_paid,
         "outstanding_amount": outstanding,
+        "billed_revenue": billed,
+        "collection_rate": (amount_paid / billed * 100) if billed else Decimal("0.00"),
     }
