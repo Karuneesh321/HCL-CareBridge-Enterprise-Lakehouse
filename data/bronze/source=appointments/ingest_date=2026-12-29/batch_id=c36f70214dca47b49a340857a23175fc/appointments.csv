@@ -1,1 +1,0 @@
-appointment_id,patient_id,clinic_id,appointment_datetime,appointment_status,booking_channel,updated_at,batch_id,ingestion_time,source_file

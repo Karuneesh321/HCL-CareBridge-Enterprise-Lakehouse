@@ -55,11 +55,11 @@ def reconcile_dataset(report):
         if report["status"] != "SUCCESS":
             raise ValueError("Ingestion failed")
 
-        bronze_path = ROOT / report["bronze_path"]
+        bronze_path = ROOT / report["bronze_path"].replace("\\", "/")
 
         original_path = (
             bronze_path.parent
-            / f"original_{Path(report['source_file']).name}"
+            / f"original_{Path(report['source_file'].replace(chr(92), '/')).name}"
         )
 
         source = pd.read_csv(original_path)

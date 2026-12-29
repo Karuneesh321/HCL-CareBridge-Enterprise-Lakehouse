@@ -208,3 +208,23 @@ def test_corrected_rerun(batch):
 
     assert recovered["status"] == "PASSED"
     assert recovered["bronze_count"] == 3
+def test_legacy_windows_manifest_paths(batch):
+    _, report = batch
+
+    legacy_report = report.copy()
+
+    for field in ["source_file", "bronze_path"]:
+        legacy_report[field] = (
+            report[field].replace("/", "\\")
+        )
+
+    result, _ = recon.reconcile_dataset(
+        legacy_report
+    )
+
+    assert result["status"] == "PASSED"
+
+    score = quality.evaluate_dataset(legacy_report)
+
+    assert score["status"] == "PASSED"
+    assert score["accepted_records"] == 3

@@ -75,3 +75,22 @@ reports/reconciliation/*
 build/
 dist/
 *.egg-info/
+# Generated ingestion outputs
+/data/bronze/*/
+!/data/bronze/.gitkeep
+
+# Generated ingestion metadata
+/reports/ingestion/batch_*.json
+/reports/ingestion/watermarks.json
+
+# Generated reconciliation reports
+/reports/reconciliation/*.csv
+/reports/reconciliation/*.json
+
+# Generated quality scorecards
+/reports/quality_scorecard/*.csv
+
+# Python cache
+__pycache__/
+*.pyc
+.pytest_cache/

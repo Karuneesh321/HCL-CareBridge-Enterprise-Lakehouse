@@ -74,7 +74,7 @@ def ingest_dataset(dataset, config, batch_id, watermarks):
     report = {
         "batch_id": batch_id,
         "dataset": name,
-        "source_file": str(source_path.relative_to(ROOT)),
+        "source_file": source_path.relative_to(ROOT).as_posix(),
         "load_type": dataset["load_type"],
         "start_time": start_time,
         "status": "STARTED",
@@ -182,7 +182,7 @@ def ingest_dataset(dataset, config, batch_id, watermarks):
                 "rows_written": written_count,
                 "rows_skipped": len(df) - written_count,
                 "new_watermark": new_watermark,
-                "bronze_path": str(output_path.relative_to(ROOT)),
+                "bronze_path": output_path.relative_to(ROOT).as_posix(),
                 "end_time": utc_now(),
                 "error": None
             })

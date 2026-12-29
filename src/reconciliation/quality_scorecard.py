@@ -50,7 +50,9 @@ def evaluate_dataset(report):
     if report["status"] != "SUCCESS":
         return result
 
-    df = pd.read_csv(ROOT / report["bronze_path"])
+    df = pd.read_csv(
+    ROOT / report["bronze_path"].replace("\\", "/")
+)
 
     key = PRIMARY_KEYS[name]
 

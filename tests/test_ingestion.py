@@ -255,3 +255,25 @@ def test_audit_report(environment):
 
     assert report["status"] == "SUCCESS"
     assert report["total_rows_written"] == 2
+def test_portable_manifest_paths(environment):
+    root, _ = environment
+
+    result = ingest.run_ingestion()
+    report = result["datasets"][0]
+
+    assert report["status"] == "SUCCESS"
+
+    for field in ["source_file", "bronze_path"]:
+        path = report[field]
+
+        assert "\\" not in path
+        assert not path.startswith("/")
+        assert (root / path).exists()
+
+    assert report["source_file"] == (
+        "data/source/patients.csv"
+    )
+
+    assert report["bronze_path"].startswith(
+        "data/bronze/"
+    )
