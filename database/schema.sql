@@ -1,5 +1,8 @@
+
+CREATE DATABASE IF NOT EXISTS carebridge;
 USE carebridge;
 
+-- 1. Clinics
 CREATE TABLE IF NOT EXISTS clinics (
     clinic_id VARCHAR(10) PRIMARY KEY,
     clinic_name VARCHAR(150) NOT NULL,
@@ -8,6 +11,7 @@ CREATE TABLE IF NOT EXISTS clinics (
     active_flag TINYINT(1) DEFAULT 1
 );
 
+-- 2. Patients
 CREATE TABLE IF NOT EXISTS patients (
     patient_id VARCHAR(10) PRIMARY KEY,
     full_name VARCHAR(150) NOT NULL,
@@ -18,6 +22,7 @@ CREATE TABLE IF NOT EXISTS patients (
     updated_at DATETIME
 );
 
+-- 3. Appointments
 CREATE TABLE IF NOT EXISTS appointments (
     appointment_id VARCHAR(10) PRIMARY KEY,
     patient_id VARCHAR(10) NOT NULL,
@@ -32,6 +37,7 @@ CREATE TABLE IF NOT EXISTS appointments (
     INDEX idx_appointment_status (appointment_status)
 );
 
+-- 4. Visits
 CREATE TABLE IF NOT EXISTS visits (
     visit_id VARCHAR(10) PRIMARY KEY,
     appointment_id VARCHAR(10),
@@ -46,6 +52,7 @@ CREATE TABLE IF NOT EXISTS visits (
     INDEX idx_visit_date (visit_datetime)
 );
 
+-- 5. Billing
 CREATE TABLE IF NOT EXISTS billing (
     bill_id VARCHAR(10) PRIMARY KEY,
     visit_id VARCHAR(10) NOT NULL,
@@ -59,6 +66,7 @@ CREATE TABLE IF NOT EXISTS billing (
     INDEX idx_bill_date (bill_date)
 );
 
+-- 6. Payments
 CREATE TABLE IF NOT EXISTS payments (
     payment_id VARCHAR(15) PRIMARY KEY,
     bill_id VARCHAR(10) NOT NULL,
