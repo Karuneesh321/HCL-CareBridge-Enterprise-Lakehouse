@@ -1,0 +1,119 @@
+{
+  "batch_id": "6c92f6e3378040b1b63f573920828f3e",
+  "status": "SUCCESS",
+  "finished_at": "2026-12-29T09:00:33.688474+00:00",
+  "datasets": [
+    {
+      "dataset": "patients",
+      "batch_id": "6c92f6e3378040b1b63f573920828f3e",
+      "row_count": 5000,
+      "schema": [
+        "patient_id",
+        "full_name",
+        "date_of_birth",
+        "city",
+        "registration_date",
+        "source_system",
+        "updated_at",
+        "batch_id",
+        "ingestion_time",
+        "source_file"
+      ],
+      "delta_path": "data/bronze/delta/patients",
+      "status": "SUCCESS"
+    },
+    {
+      "dataset": "clinics",
+      "batch_id": "6c92f6e3378040b1b63f573920828f3e",
+      "row_count": 25,
+      "schema": [
+        "clinic_id",
+        "clinic_name",
+        "city",
+        "region",
+        "active_flag",
+        "batch_id",
+        "ingestion_time",
+        "source_file"
+      ],
+      "delta_path": "data/bronze/delta/clinics",
+      "status": "SUCCESS"
+    },
+    {
+      "dataset": "appointments",
+      "batch_id": "6c92f6e3378040b1b63f573920828f3e",
+      "row_count": 15000,
+      "schema": [
+        "appointment_id",
+        "patient_id",
+        "clinic_id",
+        "appointment_datetime",
+        "appointment_status",
+        "booking_channel",
+        "updated_at",
+        "batch_id",
+        "ingestion_time",
+        "source_file"
+      ],
+      "delta_path": "data/bronze/delta/appointments",
+      "status": "SUCCESS"
+    },
+    {
+      "dataset": "visits",
+      "batch_id": "6c92f6e3378040b1b63f573920828f3e",
+      "row_count": 10000,
+      "schema": [
+        "visit_id",
+        "appointment_id",
+        "patient_id",
+        "clinic_id",
+        "visit_datetime",
+        "visit_type",
+        "visit_status",
+        "batch_id",
+        "ingestion_time",
+        "source_file"
+      ],
+      "delta_path": "data/bronze/delta/visits",
+      "status": "SUCCESS"
+    },
+    {
+      "dataset": "billing",
+      "batch_id": "6c92f6e3378040b1b63f573920828f3e",
+      "row_count": 8000,
+      "schema": [
+        "bill_id",
+        "visit_id",
+        "bill_date",
+        "gross_amount",
+        "discount_amount",
+        "net_amount",
+        "bill_status",
+        "updated_at",
+        "batch_id",
+        "ingestion_time",
+        "source_file"
+      ],
+      "delta_path": "data/bronze/delta/billing",
+      "status": "SUCCESS"
+    },
+    {
+      "dataset": "payments",
+      "batch_id": "6c92f6e3378040b1b63f573920828f3e",
+      "row_count": 6000,
+      "schema": [
+        "payment_id",
+        "bill_id",
+        "payment_datetime",
+        "payment_amount",
+        "payment_status",
+        "payment_reference",
+        "batch_id",
+        "ingestion_time",
+        "source_file"
+      ],
+      "delta_path": "data/bronze/delta/payments",
+      "status": "SUCCESS"
+    }
+  ]
+}
